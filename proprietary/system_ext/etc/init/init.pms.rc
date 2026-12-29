@@ -1,0 +1,20 @@
+on post-fs-data
+    mkdir /data/vendor/radio/pms 0777 radio radio
+    mkdir /data/vendor/radio/pms/.tmp 0777 radio radio
+    mkdir /data/vendor/radio/pms/sysprop 0777 radio radio
+
+service sysprop_listener_service /system/bin/sh -c "/system/bin/am start-foreground-service -n com.google.android.modem.pms/com.google.android.modem.pms.logging.internal.SystemPropertyListenerService"
+    class main
+    user system
+    group system
+    disabled
+    oneshot
+    seclabel u:r:shell:s0
+
+on property:persist.vendor.verbose_logging_enabled=* && property:ro.debuggable=0 && property:sys.boot_completed=1
+    setprop persist.vendor.sys.modem.logging.enable ${persist.vendor.verbose_logging_enabled}
+    start sysprop_listener_service
+
+on property:persist.vendor.sys.modem.logging.enable=*
+    write /data/vendor/radio/pms/sysprop/persist.vendor.sys.modem.logging.enable ${persist.vendor.sys.modem.logging.enable}
+

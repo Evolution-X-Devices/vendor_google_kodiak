@@ -1,0 +1,6 @@
+proprietary/vendor/apex/com.google.pixel.audio.hal.apex filter=lfs diff=lfs merge=lfs -text
+proprietary/vendor/apex/com.google.pixel.camera.hal.apex filter=lfs diff=lfs merge=lfs -text
+radio/* filter=lfs diff=lfs merge=lfs -text
+*.apk filter=lfs diff=lfs merge=lfs -text
+*.so filter=lfs diff=lfs merge=lfs -text
+*.leveldb filter=lfs diff=lfs merge=lfs -text

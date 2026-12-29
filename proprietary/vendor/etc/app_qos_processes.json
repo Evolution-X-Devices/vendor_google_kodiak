@@ -1,0 +1,54 @@
+[
+  {
+    "com.miHoYo.GenshinImpact": {
+        "groups": ["ta"],
+        "power_budget_split": {
+          "CPU": 50,
+          "GPU": 50
+        }
+    }
+  },
+  {
+    "com.HoYoverse.hkrpgoversea": {
+        "groups": ["ta"],
+        "power_budget_split": {
+          "CPU": 50,
+          "GPU": 50
+        }
+    }
+  },
+  {
+    "com.instagram.android": {
+        "groups": ["ta"],
+        "thread_qos": [
+          { "SWPool*": "QOS_UTILITY" }
+        ]
+    }
+  },
+  {
+    "com.google.android.GoogleCamera": {
+        "groups": ["fg"],
+        "thread_qos": [
+          { "GcamTasks*": "QOS_USER_INITIATED" },
+          { "FinishThread": "QOS_USER_INITIATED" }
+        ]
+    }
+  },
+  {
+    "media.swcodec": {
+        "groups": ["fg"],
+        "thread_qos": [
+          { "oid.vp8.decoder": "QOS_USER_INITIATED" }
+        ]
+    }
+  },
+  {
+    "/system/bin/hw/android.system.suspend-service": {
+        "groups": ["sys"],
+        "thread_qos": [
+          { "*suspend-service*": "QOS_USER_INITIATED" },
+          { "binder*": "QOS_USER_INITIATED" }
+        ]
+    }
+  }
+]
