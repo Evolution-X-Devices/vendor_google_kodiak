@@ -776,7 +776,6 @@ PRODUCT_PACKAGES += \
     libmtkrillog \
     libpixeldisplaymanager_jni \
     libpixelimsmedia \
-    libprotobuf-cpp-lite-6.33.5-absl20260526_system_ext \
     libtrm \
     vendor.google.whitechapel.audio.audioext@4.0 \
     vendor.google.whitechapel.audio.extension-V10-ndk \
@@ -1525,8 +1524,6 @@ PRODUCT_PACKAGES += \
     libpixelhealth \
     libpixelstats \
     libpixelstatsflags \
-    libprotobuf-cpp-full-6.33.5-absl20260526 \
-    libprotobuf-cpp-lite-6.33.5-absl20260526 \
     libqfp-service \
     libqfpsuez \
     libqfputils \
